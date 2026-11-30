@@ -1,7 +1,7 @@
 {
   "version": 1,
   "created_at": "2026-11-21T03:44:04Z",
-  "updated_at": "2026-11-21T06:52:47Z",
+  "updated_at": "2026-11-30T01:53:51Z",
   "files": {
     ".agents/skills/gpui-kit-design-guides/SKILL.md": {
       "role": "index",
@@ -239,9 +239,9 @@
     },
     "AGENTS.md": {
       "role": "index",
-      "sha256": "62f2dc7d48bdc77fc4adb1cd7b6f6ac4dca0041457244059b380d863e91967f5",
-      "size": 14990,
-      "normalized_sha256": "62f2dc7d48bdc77fc4adb1cd7b6f6ac4dca0041457244059b380d863e91967f5"
+      "sha256": "6676e1fb474c2d4a223d3b3204ba6ca17e4de81176140d3407ca58d36d8ab20d",
+      "size": 15151,
+      "normalized_sha256": "6676e1fb474c2d4a223d3b3204ba6ca17e4de81176140d3407ca58d36d8ab20d"
     },
     "Cargo.lock": {
       "role": "observe",
