@@ -1,7 +1,7 @@
 {
   "version": 1,
   "created_at": "2026-11-21T03:44:04Z",
-  "updated_at": "2026-12-08T02:29:56Z",
+  "updated_at": "2026-12-08T02:42:47Z",
   "files": {
     ".agents/skills/gpui-kit-design-guides/SKILL.md": {
       "role": "index",
@@ -645,9 +645,9 @@
     },
     "aoci.code.txt": {
       "role": "index",
-      "sha256": "21df6918114fac8ca8b9a3ff413242f210dfdd58b0c375c02d61b2e5ce1273c9",
-      "size": 115367,
-      "normalized_sha256": "21df6918114fac8ca8b9a3ff413242f210dfdd58b0c375c02d61b2e5ce1273c9"
+      "sha256": "d43c98f28f797dd59f244373b1ead1e1b2e459b3793c75c1acc7a96066376d1b",
+      "size": 115417,
+      "normalized_sha256": "d43c98f28f797dd59f244373b1ead1e1b2e459b3793c75c1acc7a96066376d1b"
     },
     "aoci.meta.txt": {
       "role": "index",
@@ -1348,9 +1348,9 @@
     },
     "crates/vclogg-app/src/workspace/log_presentation.rs": {
       "role": "index",
-      "sha256": "5e80e3346be267362b7fc7850341f0d5222127e4ee59410555d4bbf38e1d2700",
-      "size": 161221,
-      "normalized_sha256": "5e80e3346be267362b7fc7850341f0d5222127e4ee59410555d4bbf38e1d2700"
+      "sha256": "439368646ef699c572029da0f866e97d62d81e912bcafbbcf015bb23b03e1e6a",
+      "size": 162517,
+      "normalized_sha256": "439368646ef699c572029da0f866e97d62d81e912bcafbbcf015bb23b03e1e6a"
     },
     "crates/vclogg-app/src/workspace/log_viewport.rs": {
       "role": "index",

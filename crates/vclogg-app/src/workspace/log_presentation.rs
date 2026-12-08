@@ -1946,11 +1946,12 @@ impl Workspace {
         let copy_text = selected_text.clone();
         let copy_selection = selected_text
             .is_some()
-            .then(|| workspace.read(cx).capture_context_text_selection(cx));
+            .then(|| Rc::new(workspace.read(cx).capture_context_text_selection(cx)));
+        let copy_selection_for_click = copy_selection.clone();
         let copy = window.listener_for(&workspace, move |this, _, window, cx| {
             if let Some(text) = copy_text.clone() {
                 cx.write_to_clipboard(ClipboardItem::new_string(text));
-                if let Some(selection) = copy_selection.as_ref() {
+                if let Some(selection) = copy_selection_for_click.as_deref() {
                     this.restore_context_text_selection(selection, window, cx);
                 }
                 window.notify_message(crate::tr!("已复制所选文字", "Selected text copied"), cx);
@@ -1958,6 +1959,31 @@ impl Workspace {
                 this.copy_selected_line(false, window, cx);
             }
         });
+        let copy_item = if let Some(selection) = copy_selection {
+            let restore_workspace = workspace.clone();
+            PopupMenuItem::element(move |_, _| {
+                let restore_workspace = restore_workspace.clone();
+                let selection = selection.clone();
+                div()
+                    .flex_1()
+                    .h_full()
+                    .flex()
+                    .items_center()
+                    .on_mouse_down(MouseButton::Left, move |_, window, cx| {
+                        // TextSelectionLayer clears window selection during MouseDown capture.
+                        // Restore the captured range in the same event dispatch so the highlight
+                        // never disappears between MouseDown and MouseUp.
+                        GlobalState::suppress_text_selection(cx);
+                        restore_workspace.update(cx, |workspace, cx| {
+                            workspace.restore_context_text_selection(&selection, window, cx);
+                        });
+                    })
+                    .child(crate::tr!("复制", "Copy"))
+            })
+            .on_click(copy)
+        } else {
+            PopupMenuItem::new(crate::tr!("复制", "Copy")).on_click(copy)
+        };
         let mark_label = workspace.read(cx).context_mark_label(cx);
         let labels = workspace.read(cx).color_labels.clone();
         let color_state_known = selected_text.is_some();
@@ -1968,7 +1994,7 @@ impl Workspace {
         let color_workspace = workspace.clone();
         let mark_workspace = workspace.clone();
         let mut menu = menu
-            .item(PopupMenuItem::new(crate::tr!("复制", "Copy")).on_click(copy))
+            .item(copy_item)
             .submenu(
                 crate::tr!("颜色标签", "Color labels"),
                 window,
