@@ -1,7 +1,7 @@
 {
   "version": 1,
   "created_at": "2026-11-21T03:44:04Z",
-  "updated_at": "2026-11-30T01:53:51Z",
+  "updated_at": "2026-12-08T02:25:34Z",
   "files": {
     ".agents/skills/gpui-kit-design-guides/SKILL.md": {
       "role": "index",
@@ -645,9 +645,9 @@
     },
     "aoci.code.txt": {
       "role": "index",
-      "sha256": "294bdcc96b2abd9bb58fe7af54a2fd6aee2fe88c9077ea18a3af3f64d96e36c4",
-      "size": 115157,
-      "normalized_sha256": "294bdcc96b2abd9bb58fe7af54a2fd6aee2fe88c9077ea18a3af3f64d96e36c4"
+      "sha256": "215bbb7fe93dea01d1035426cd52398589ed97e7e8b204e6f40027ec0c4ec192",
+      "size": 115313,
+      "normalized_sha256": "215bbb7fe93dea01d1035426cd52398589ed97e7e8b204e6f40027ec0c4ec192"
     },
     "aoci.meta.txt": {
       "role": "index",
@@ -1132,9 +1132,9 @@
     },
     "crates/vclogg-app/src/selectable_log_text.rs": {
       "role": "index",
-      "sha256": "9610afbd480e125dd4fbf8ae65fdc0828eb73bbfc4ce6b4241fa55ef87b55f35",
-      "size": 63565,
-      "normalized_sha256": "9610afbd480e125dd4fbf8ae65fdc0828eb73bbfc4ce6b4241fa55ef87b55f35"
+      "sha256": "bb02341cc576875fc8fc2e88001b315c431f5c4ef1495adb96b35e7eb1564037",
+      "size": 64914,
+      "normalized_sha256": "bb02341cc576875fc8fc2e88001b315c431f5c4ef1495adb96b35e7eb1564037"
     },
     "crates/vclogg-app/src/selection_style.rs": {
       "role": "index",
@@ -1348,15 +1348,15 @@
     },
     "crates/vclogg-app/src/workspace/log_presentation.rs": {
       "role": "index",
-      "sha256": "9ebdad99747529ba6b75b519dbfec491a2524849179fc1078cd3053c659cd776",
-      "size": 158814,
-      "normalized_sha256": "9ebdad99747529ba6b75b519dbfec491a2524849179fc1078cd3053c659cd776"
+      "sha256": "5e80e3346be267362b7fc7850341f0d5222127e4ee59410555d4bbf38e1d2700",
+      "size": 161221,
+      "normalized_sha256": "5e80e3346be267362b7fc7850341f0d5222127e4ee59410555d4bbf38e1d2700"
     },
     "crates/vclogg-app/src/workspace/log_viewport.rs": {
       "role": "index",
-      "sha256": "21a7b68876fb84667a0cdecd4561d3a5498577c45670f2140d5f51642729827c",
-      "size": 15076,
-      "normalized_sha256": "21a7b68876fb84667a0cdecd4561d3a5498577c45670f2140d5f51642729827c"
+      "sha256": "78ad635dbd91af3c297ce8e0cac49b49a4af688bf69cf3aeaa93a917513e3e10",
+      "size": 15247,
+      "normalized_sha256": "78ad635dbd91af3c297ce8e0cac49b49a4af688bf69cf3aeaa93a917513e3e10"
     },
     "crates/vclogg-app/src/workspace/navigation_sidebar.rs": {
       "role": "index",

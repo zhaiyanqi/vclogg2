@@ -314,12 +314,13 @@ struct LogTextSelectionState {
 enum LogTextLocalSelection {
     Word(Range<usize>),
     Line(Range<usize>),
+    Range(Range<usize>),
 }
 
 impl LogTextLocalSelection {
     fn range(&self) -> &Range<usize> {
         match self {
-            Self::Word(range) | Self::Line(range) => range,
+            Self::Word(range) | Self::Line(range) | Self::Range(range) => range,
         }
     }
 }
@@ -373,8 +374,20 @@ pub struct TextSelectionCache<K> {
     activity: Rc<TextSelectionActivity>,
 }
 
-/// A disclosure gesture captures local ranges before window-level mouse handling clears them.
+/// A disclosure or context-menu gesture captures ranges before window-level mouse handling clears them.
 pub(crate) struct LocalTextSelectionSnapshot<K>(Vec<(K, LogTextSelection, LogTextLocalSelection)>);
+
+impl<K> Default for LocalTextSelectionSnapshot<K> {
+    fn default() -> Self {
+        Self(Vec::new())
+    }
+}
+
+impl<K> LocalTextSelectionSnapshot<K> {
+    pub(crate) fn is_empty(&self) -> bool {
+        self.0.is_empty()
+    }
+}
 
 impl<K> Default for TextSelectionCache<K> {
     fn default() -> Self {
@@ -555,6 +568,31 @@ impl<K: Clone + Ord> TextSelectionCache<K> {
             selection.state.borrow_mut().text = text.clone();
         }
         selection
+    }
+
+    pub(crate) fn active_selection_snapshot(&self, cx: &App) -> LocalTextSelectionSnapshot<K> {
+        LocalTextSelectionSnapshot(
+            self.entries
+                .iter()
+                .filter_map(|(key, cached)| {
+                    let state = cached.selection.state.borrow();
+                    let selection = state
+                        .local_selection
+                        .as_ref()
+                        .filter(|_| cached.selection.handle.has_local_selection(cx))
+                        .cloned()
+                        .or_else(|| {
+                            cached.selection.handle.snapshot(cx)?;
+                            state
+                                .projected_range
+                                .clone()
+                                .filter(|range| !range.is_empty())
+                                .map(LogTextLocalSelection::Range)
+                        })?;
+                    Some((key.clone(), cached.selection.clone(), selection))
+                })
+                .collect(),
+        )
     }
 
     pub(crate) fn local_selection_snapshot(

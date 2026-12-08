@@ -247,6 +247,10 @@ impl<K: Clone + Ord> LogViewportState<K> {
             .handle(key, text, window, cx)
     }
 
+    pub(super) fn active_selection_snapshot(&self, cx: &App) -> LocalTextSelectionSnapshot<K> {
+        self.text_selections.borrow().active_selection_snapshot(cx)
+    }
+
     pub(super) fn local_selection_snapshot(
         &self,
         includes: impl FnMut(&K) -> bool,

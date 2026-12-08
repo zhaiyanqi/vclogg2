@@ -1,5 +1,18 @@
 use super::*;
 
+struct ContextMenuTextSelection {
+    document_id: Option<u64>,
+    log: LocalTextSelectionSnapshot<usize>,
+    results: LocalTextSelectionSnapshot<usize>,
+    global: LocalTextSelectionSnapshot<(u64, usize)>,
+}
+
+impl ContextMenuTextSelection {
+    fn is_empty(&self) -> bool {
+        self.log.is_empty() && self.results.is_empty() && self.global.is_empty()
+    }
+}
+
 impl Workspace {
     pub(super) fn viewport_anchor_retains_end(
         viewport_is_at_end: bool,
@@ -1801,6 +1814,59 @@ impl Workspace {
             .and_then(|rule| rule.label_id.clone())
     }
 
+    fn capture_context_text_selection(&self, cx: &App) -> ContextMenuTextSelection {
+        let (document_id, log, results) = self.active_document().map_or_else(
+            || {
+                (
+                    None,
+                    LocalTextSelectionSnapshot::default(),
+                    LocalTextSelectionSnapshot::default(),
+                )
+            },
+            |tab| {
+                (
+                    Some(tab.id),
+                    tab.log_viewport.active_selection_snapshot(cx),
+                    tab.result_viewport.active_selection_snapshot(cx),
+                )
+            },
+        );
+        ContextMenuTextSelection {
+            document_id,
+            log,
+            results,
+            global: self.global_viewport.active_selection_snapshot(cx),
+        }
+    }
+
+    fn restore_context_text_selection(
+        &self,
+        selection: &ContextMenuTextSelection,
+        window: &mut Window,
+        cx: &mut App,
+    ) {
+        if selection.is_empty() {
+            return;
+        }
+        TextSelection::clear(window, cx);
+        if let Some(document_id) = selection.document_id
+            && let Some(tab) = self.documents.iter().find(|tab| tab.id == document_id)
+        {
+            if !selection.log.is_empty() {
+                tab.log_viewport.restore_local_selection(&selection.log, cx);
+            }
+            if !selection.results.is_empty() {
+                tab.result_viewport
+                    .restore_local_selection(&selection.results, cx);
+            }
+        }
+        if !selection.global.is_empty() {
+            self.global_viewport
+                .restore_local_selection(&selection.global, cx);
+        }
+        window.refresh();
+    }
+
     pub(super) fn build_log_context_menu(
         menu: PopupMenu,
         workspace: Entity<Self>,
@@ -1878,9 +1944,15 @@ impl Workspace {
             return Self::append_search_limit_menu(menu, workspace, range_region, window, cx);
         }
         let copy_text = selected_text.clone();
+        let copy_selection = selected_text
+            .is_some()
+            .then(|| workspace.read(cx).capture_context_text_selection(cx));
         let copy = window.listener_for(&workspace, move |this, _, window, cx| {
             if let Some(text) = copy_text.clone() {
                 cx.write_to_clipboard(ClipboardItem::new_string(text));
+                if let Some(selection) = copy_selection.as_ref() {
+                    this.restore_context_text_selection(selection, window, cx);
+                }
                 window.notify_message(crate::tr!("已复制所选文字", "Selected text copied"), cx);
             } else {
                 this.copy_selected_line(false, window, cx);
