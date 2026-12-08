@@ -21,6 +21,20 @@ Open log files produced by your application's logger, search across files with k
 - **Log analysis** — Bookmarks, color labels, grouped results, and streaming export.
 - **Native workspace** — Multiple tabs and windows, automatic encoding detection, and session recovery.
 
+## Screenshots
+
+### Large file search & color highlighting
+
+![Search and color highlighting on a 100 MiB log file](screenshot/屏幕截图%202026-12-02%20000614.png)
+
+### Settings & appearance
+
+![Settings window showing language, theme, and application icon options](screenshot/屏幕截图%202026-12-02%20000603.png)
+
+### Multi-tab workspace
+
+![Multi-tab log viewer with path breadcrumb and search results](screenshot/屏幕截图%202026-12-02%20000624.png)
+
 ## Download
 
 Get the [latest release](https://github.com/zhaiyanqi/vclogg2/releases/latest) for your platform:

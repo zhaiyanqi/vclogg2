@@ -7,8 +7,8 @@
 AGENTS.md[SC8S]: F:引导代理采用仓库规则，规定 AOCI 认知加载、证据创作、批次维护和提交验收的顺序 | R:code:RULES.md,code:.gitmessage | A:- | S:上下文压缩后须按新事件重载；批次是内部流程，冲突、审批及恢复边界仍有效
 Cargo.toml[FV8T]: F:组织 Rust 工作区、公共依赖、编译配置及兼容补丁，固定 GPUI Kit 与平台库组合 | R:code:crates/vclogg-app/Cargo.toml,code:compat/xim-ctext/Cargo.toml | A:- | S:工作区版本固定占位 0.0.0，发行版本取标签；vendor/block 从成员排除但由 crates.io 补丁启用
 LICENSE[SC5M]: F:给出项目采用的 Apache 2.0 许可条款、再分发条件、专利授权和责任限制 | R:code:Cargo.toml | A:Apache-2.0 | S:-
-README.md[SB5T]: F:为英文读者介绍大文件日志浏览、跨文件检索及平台下载，并链接构建、服务端与用户文档 | R:code:README.zh-CN.md,code:wiki/en/Home.md,code:server/README.md | A:- | S:-
-README.zh-CN.md[SL5T]: F:以简体中文列出 VCLogg2 的核心功能、平台安装包、构建指南与双语贡献说明 | R:code:README.md,code:wiki/zh-CN/Home.md,code:server/README.md | A:- | S:-
+README.md[SB5T]: F:为英文读者介绍大文件日志浏览、跨文件检索、英文界面运行截图及平台下载，并链接构建、服务端与用户文档 | R:code:README.zh-CN.md,code:wiki/en/Home.md,code:server/README.md | A:- | S:-
+README.zh-CN.md[SL5T]: F:以简体中文列出 VCLogg2 的核心功能、中文界面运行截图、平台安装包、构建指南与双语贡献说明 | R:code:README.md,code:wiki/zh-CN/Home.md,code:server/README.md | A:- | S:-
 RULES.md[SC8T]: F:约束仓库验证、依赖边界、用户界面文档、协作资料及双语提交流程 | R:code:AGENTS.md,code:.gitmessage | A:- | S:编译、生成测试和真实窗口验收须明确要求；外部库源码变更须针对具体修改另行授权
 rust-toolchain.toml[FV5T]: F:选择最小 stable Rust 工具链并附加格式化与静态检查组件 | R:code:Cargo.toml,code:scripts/check.sh | A:rustup toolchain | S:stable 随发布演进，并未固定具体版本
 rustfmt.toml[FC4T]: F:统一 Rust 2024 版格式化规则、Unix 换行及字段初始化简写 | R:code:scripts/check.sh | A:rustfmt | S:-

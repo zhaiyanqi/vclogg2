@@ -1,7 +1,7 @@
 {
   "version": 1,
   "created_at": "2026-11-21T03:44:04Z",
-  "updated_at": "2026-12-08T02:25:34Z",
+  "updated_at": "2026-12-08T02:29:56Z",
   "files": {
     ".agents/skills/gpui-kit-design-guides/SKILL.md": {
       "role": "index",
@@ -263,15 +263,15 @@
     },
     "README.md": {
       "role": "index",
-      "sha256": "70f937c07fa63f4c3e8a11d77d2fcf9db2dafd97f691a47c87573ee04b74ae69",
-      "size": 4187,
-      "normalized_sha256": "70f937c07fa63f4c3e8a11d77d2fcf9db2dafd97f691a47c87573ee04b74ae69"
+      "sha256": "48e4adbb1ddd6553df74c907e5b0f8d374eb63ef68a6a17a83a85887f77a136a",
+      "size": 4647,
+      "normalized_sha256": "48e4adbb1ddd6553df74c907e5b0f8d374eb63ef68a6a17a83a85887f77a136a"
     },
     "README.zh-CN.md": {
       "role": "index",
-      "sha256": "dd58ff729decc6a3bf6a06715dbeb128b3a082265ce9018c0d8a47a85dd3ffa5",
-      "size": 3988,
-      "normalized_sha256": "dd58ff729decc6a3bf6a06715dbeb128b3a082265ce9018c0d8a47a85dd3ffa5"
+      "sha256": "80d6e8ddfe48037bd10544acafcf68c024f483252d11f8799746ac3c59596357",
+      "size": 4394,
+      "normalized_sha256": "80d6e8ddfe48037bd10544acafcf68c024f483252d11f8799746ac3c59596357"
     },
     "RULES.md": {
       "role": "index",
@@ -645,9 +645,9 @@
     },
     "aoci.code.txt": {
       "role": "index",
-      "sha256": "215bbb7fe93dea01d1035426cd52398589ed97e7e8b204e6f40027ec0c4ec192",
-      "size": 115313,
-      "normalized_sha256": "215bbb7fe93dea01d1035426cd52398589ed97e7e8b204e6f40027ec0c4ec192"
+      "sha256": "21df6918114fac8ca8b9a3ff413242f210dfdd58b0c375c02d61b2e5ce1273c9",
+      "size": 115367,
+      "normalized_sha256": "21df6918114fac8ca8b9a3ff413242f210dfdd58b0c375c02d61b2e5ce1273c9"
     },
     "aoci.meta.txt": {
       "role": "index",
