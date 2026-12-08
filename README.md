@@ -25,15 +25,15 @@ Open log files produced by your application's logger, search across files with k
 
 ### Large file search & color highlighting
 
-![Search and color highlighting on a 100 MiB log file](screenshot/屏幕截图%202026-12-02%20000614.png)
+![Search and color highlighting on a 100 MiB log file](screenshot/search-highlight-en.png)
 
 ### Settings & appearance
 
-![Settings window showing language, theme, and application icon options](screenshot/屏幕截图%202026-12-02%20000603.png)
+![Settings window showing language, theme, and application icon options](screenshot/settings-general-en.png)
 
 ### Multi-tab workspace
 
-![Multi-tab log viewer with path breadcrumb and search results](screenshot/屏幕截图%202026-12-02%20000624.png)
+![Multi-tab log viewer with path breadcrumb and search results](screenshot/workspace-tabs-en.png)
 
 ## Download
 

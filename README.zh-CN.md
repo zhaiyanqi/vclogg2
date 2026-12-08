@@ -25,15 +25,15 @@ VCLogg2（VCLogg）是免费开源的大文件日志查看器（log viewer），
 
 ### 大文件检索与颜色高亮
 
-![100 MiB 日志文件搜索与颜色高亮](screenshot/屏幕截图%202026-12-02%20000530.png)
+![100 MiB 日志文件搜索与颜色高亮](screenshot/search-highlight-zh-CN.png)
 
 ### 设置与实时预览
 
-![设置窗口中的日志阅读配置与实时预览](screenshot/屏幕截图%202026-12-02%20000547.png)
+![设置窗口中的日志阅读配置与实时预览](screenshot/settings-reading-zh-CN.png)
 
 ### 多标签工作区
 
-![多标签日志查看区与路径导航栏](screenshot/屏幕截图%202026-12-02%20000511.png)
+![多标签日志查看区与路径导航栏](screenshot/workspace-tabs-zh-CN.png)
 
 ## 下载
 
